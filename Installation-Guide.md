@@ -2,7 +2,7 @@
 
 
 
-## # Prerequisites 
+## Prerequisites 
 
 ## 1.    Base Software Installation Guide 
 
