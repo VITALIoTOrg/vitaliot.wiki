@@ -1517,7 +1517,10 @@ Edit or make sure you have in vital-properties.xml the appropriate vital-core- s
 
 > vi /home/vital/wildfly-10.1.0.Final/standalone/configuration/vital- properties.xml 
 
-<!-- vital-core- security-adapter--><entry key="vital-core-security-adapter.idp-host">local.vital-iot.eu</entry><entry key="vital-core-security-adapter.idp-path">/vital-openam</entry><entry key="vital-core-security-adapter.idp-port">8443</entry><entry key="vital-core-security-adapter.proxy-host">local.vital-iot.eu</entry><entry key="vital-core-security-adapter.proxy-port">443</entry><entry key="vital-core-security-adapter.sso-token"">vitalAccessToken</entry><entry key="vital-core-security-adapter.alt-token"">vitalTestToken</entry><!--/.vital-core-security-adapter--> 
+```xml
+    <!-- vital-core- security-adapter--><entry key="vital-core-security-adapter.idp-host">local.vital-iot.eu</entry><entry key="vital-core-security-adapter.idp-path">/vital-openam</entry><entry key="vital-core-security-adapter.idp-port">8443</entry><entry key="vital-core-security-adapter.proxy-host">local.vital-iot.eu</entry><entry key="vital-core-security-adapter.proxy-port">443</entry><entry key="vital-core-security-adapter.sso-token"">vitalAccessToken</entry><entry key="vital-core-security-adapter.alt-token"">vitalTestToken</entry><!--/.vital-core-security-adapter--> 
+```
+
 If changes are needed, save them and restart Wildfly. 
 
 1.2     Installation 
@@ -1531,6 +1534,8 @@ The Management and the Orchestration component need a database initialization in
 > mkdir /home/vital/configuration 
 > cd /home/vital/configuration 
 > vi management.json 
+
+```json
 {"dms_url": { 
 "host": "local.vital-iot.eu", 
 "port": "8443" 
@@ -1538,8 +1543,11 @@ The Management and the Orchestration component need a database initialization in
 "discovery_url": "https://local.vital-iot.eu:8443/discoverer/ppi", 
 "system_urls": [] 
 } 
+```
 
 > vi orchestrator.json 
+
+```json
 { 
 "bootstrap": { 
 "system_urls": [ 
@@ -1834,7 +1842,9 @@ The Management and the Orchestration component need a database initialization in
 } 
 } 
 } 
-·      Reset databases and import the initial databases. 
+````
+
+Reset databases and import the initial databases. 
 
 > mongo vital-orchestrator --eval "db.CONFIGURATION.remove({})" 
 
